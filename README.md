@@ -1,1 +1,34 @@
-starting the build.....HEHEHEHHEH
+### Desk Timer
+I cleaned my drawer today and what i found was an old arduino UNO i bought in 2024....so i thought wy not make a desk timer out of it.....so yuh PRESENTING THE DESK TIMER :3
+
+### Pin Layout
+## I2C 16x2 LCD Display 
+* arduino pin(5V) -> LCD pin(VCC)
+* arduino pin(GND) -> LCD pin(GND)
+* arduino pin(A4) -> LCD pin(SDA)
+* arduino pin(A5) -> LCD pin(SCL)
+
+## Minus Button (-5m)
+* arduino pin(D2) -> button pin(Leg 1)
+* arduino pin(GND) -> button pin(Leg 2)
+
+## Center Button (Play / Pause / Reset)
+* arduino pin(D3) -> button pin(Leg 1)
+* arduino pin(GND) -> button pin(Leg 2)
+
+## Plus Button (+5m)
+* arduino pin(D4) -> button pin(Leg 1)
+* arduino pin(GND) -> button pin(Leg 2)
+
+NOTE: i used "INPUT_PULLUP" so no resistors r needed for this project....what else would u expect me to do buy em at 2 am??
+
+### How to use
+* power the arduino first....i have to explain this too FAHHHHH
+* the idle screen will appear, and yess i tried my best to make it feel like a desk assistant too lol
+* to set the time u click on the left button to decrease time by 5 mins, to increase click the right button
+* when u hv set the time click the center button to start the time...
+* to pause the time click the center button again
+* if u really wanna QUITTT......hold the center button for 2 seconds to reset
+* wait for the timer to judge you.....MWHAHAHAHAHHAHA
+
+ermm ig this is all for now thank youu berry munch!
