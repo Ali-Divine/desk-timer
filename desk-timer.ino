@@ -1,9 +1,9 @@
-#include <wire.h>
+#include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 
 LiquidCrystal_I2C lcd(0x27,16,2);
-const int btminus= 2;
-const int btmid = 3;
+const int btnminus= 2;
+const int btnmid = 3;
 const int btnplus = 4;
 
 enum timerstate {
@@ -21,19 +21,19 @@ int minutes = 25;
 long secondsleft = 25*60;
 
 unsigned long ticktimer= 0;
-unsigned long taunt timer = 0;
+unsigned long taunttimer = 0;
 unsigned long minustimer = 0;
 unsigned long plustimer =0;
-unsigned long deboucetimer= 0;
+unsigned long debouncetimer= 0;
 
 int lastbuttonread =HIGH;
 int buttonstate =HIGH;
 unsigned long presstime=0;
 bool holdhandled =false;
 
-int evepos =1;
+int eyepos =1;
 bool isblinking= false;
-unsigned long blinktime=0;
+unsigned long blinktimer=0;
 unsigned long glancetimer=0;
 int mouthpos =0;
 unsigned long mouthtimer =0;
@@ -60,16 +60,16 @@ const byte digitstop[10] ={1, 3, 4 ,4, 2, 7, 7, 4, 0, 0};
 const byte digitsbot[10] ={2, 3,5,6, 3 ,6, 0, 3 ,0 ,6};
 
 void loadfacechars() {
-    lcd.createchar(0, teethleft);
-    lcd.createchar(1, teethmid);
-    lcd.createchar(2, teethright);
-    lcd.createchar(3, smileleft);
-    lcd.createchar(4, smilemid);
-    lcd.createchar(5,smileright);
-    lcd.createchar(6, flatmouth);
+    lcd.createChar(0, teethleft);
+    lcd.createChar(1, teethmid);
+    lcd.createChar(2, teethright);
+    lcd.createChar(3, smileleft);
+    lcd.createChar(4, smilemid);
+    lcd.createChar(5,smileright);
+    lcd.createChar(6, flatmouth);
 }
 void loadtimerchars(){
-    lcd.createchar(0,block);
+    lcd.createChar(0,block);
     lcd.createChar(1, archtop);
     lcd.createChar(2, archbot);
     lcd.createChar(3, vertbar);
@@ -81,7 +81,7 @@ void loadtimerchars(){
 
 void renderface() {
     lcd.setCursor(0,0);
-    f (isblinking){
+    if (isblinking){
         lcd.print(" ( -- )  ( -- ) ");
     }
     else {
@@ -95,15 +95,16 @@ void renderface() {
             lcd.print("     ");
             lcd.write(0);
             lcd.write(1);
+            lcd.write(1);
             lcd.write(2);
             lcd.print("       ");
         } else if(eyepos==2){
             lcd.print("       ");
             lcd.write(0);
             lcd.write(1);
+            lcd.write(1);
             lcd.write(2);
-            lcd.write(2);
-            lcd.print("     ")
+            lcd.print("     ");
         }else {
             lcd.print("      ");
             lcd.write(0);
@@ -177,7 +178,7 @@ void printsmallclock(long totalseconds){
     lcd.print(s);
 }
 
-void printbigclock(longseconds) {
+void printbigclock(long totalseconds) {
     int hours=totalseconds/3600;
     int mins = (totalseconds % 3600) / 60;
     int secs = totalseconds % 60;
@@ -186,13 +187,13 @@ void printbigclock(longseconds) {
     int s1=secs / 10; int s2 = secs % 10;
     
     lcd.setCursor(0,0);
-    lcd.print("  ")
+    lcd.print("  ");
     lcd.setCursor(0,1);
-    lcd.print("  ")
+    lcd.print("  ");
     lcd.setCursor(14,0);
-    lcd.print("  ")
+    lcd.print("  ");
     lcd.setCursor(14,1);
-    lcd.print("  ")
+    lcd.print("  ");
 
     printdigit(h1, 2);
     printdigit(h2, 3);
@@ -209,6 +210,9 @@ void printbigclock(longseconds) {
     lcd.print(".");
     lcd.setCursor(10,1);
     lcd.print(".");
+
+    printdigit(s1,12);
+    printdigit(s2,13);
 
     lcd.setCursor(4,0); lcd.print(" ");
     lcd.setCursor(4,1); lcd.print(" ");
@@ -234,13 +238,13 @@ void updateinterface(){
         printbigclock(secondsleft);
     }
     else if (state == pausedstate){
-        lcd.setCursor(0,0); lcd.print("  LOCK TF IN!!   ");
-        lcd.setCursor(0,1); lcd.print("  PAUSED  ");
+        lcd.setCursor(0,0); lcd.print("  LOCK TF IN!   ");
+        lcd.setCursor(0,1); lcd.print("  PAUSED: ");
         printsmallclock(secondsleft);
     }
     else if (state==tauntstate) {
         lcd.setCursor(0,0); lcd.print("u quit didn't u?");
-        lcd.setCursor(0,1): lcd.print("  RESETTING...  ");
+        lcd.setCursor(0,1); lcd.print("  RESETTING...  ");
     }
     else if(state == donestate) {
         lcd.setCursor(0,0); lcd.print("  SESSION DONE  ");
@@ -250,13 +254,13 @@ void updateinterface(){
 void setup(){
     lcd.init();
     lcd.backlight();
-    PinMode(btnminus, INPUT_PULLUP);
-    PinMode(btnmid, INPUT_PULLUP);
-    PinMode(btnplus, INPUT_PULLUP);
+    pinMode(btnminus, INPUT_PULLUP);
+    pinMode(btnmid, INPUT_PULLUP);
+    pinMode(btnplus, INPUT_PULLUP);
 
     loadfacechars();
     lcd.clear();
-    renderface():
+    renderface();
 }
 
 void loop() {
@@ -280,7 +284,7 @@ void loop() {
     
     //ik u already know from the += but yuh.....to plus 5 mins
     if (digitalRead(btnplus)== LOW &&(now-plustimer >180)) {
-        minustimer=now;
+        plustimer=now;
         if (state== idlestate || state == donestate || state == tauntstate) {
             loadtimerchars();
             state = setstate;
@@ -288,8 +292,8 @@ void loop() {
         if (state == setstate || state == pausedstate)
         {
             state= setstate;
-            if(minutes > 5) minutes -= 5;
-            else minutes = 5;
+            if(minutes < 300) minutes += 5;  // my dumbahh copy pasted but forgot to change the plus function RAHHHHHHHH
+            else minutes = 300;
             secondsleft = (long)minutes*60;
             updateinterface();
         }
@@ -297,9 +301,9 @@ void loop() {
     //resume, pause and reset
     int currentread = digitalRead(btnmid);
     if (currentread != lastbuttonread){
-        deboucetimer = now;
+        debouncetimer = now;
     }
-    if ((now -deboucetimer) > 50) {
+    if ((now -debouncetimer) > 50) {
         if (currentread != buttonstate) {
             buttonstate = currentread;
 
@@ -310,11 +314,16 @@ void loop() {
              if (buttonstate == HIGH &&!holdhandled) {
                 if (state==idlestate || state == tauntstate || state == donestate) {
                     loadtimerchars();
-                    state = setstate();
+                    state = setstate;
+                    updateinterface();
+                }
+                else if (state == setstate || state == pausedstate) {
+                    ticktimer = millis();
+                    state= runningstate;
                     updateinterface();
                 }
                 else if(state == runningstate) {
-                    state ==pausedstate;
+                    state = pausedstate;
                     updateinterface();
                 }
             }

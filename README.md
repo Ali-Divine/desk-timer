@@ -1,4 +1,7 @@
 ### Desk Timer
+
+[![Simulate in Wokwi](https://img.shields.io/badge/Wokwi-Simulate%20Online-059669?style=for-the-badge&logo=espressif&logoColor=white)](https://wokwi.com/projects/482612891149174785)
+
 I cleaned my drawer today and what i found was an old arduino UNO i bought in 2024....so i thought wy not make a desk timer out of it.....so yuh PRESENTING THE DESK TIMER :3
 
 ### Pin Layout
