@@ -36,6 +36,7 @@ NOTE: i used "INPUT_PULLUP" so no resistors r needed for this project....what el
 * to set to stopwatch mode u first click on the left button
 * to start click the center button
 * clikc the center button again to pause
+* to reset stopwatch without going to idle screen press the right button.......(forgot to add this before lol)
 ### Reset
 * if u really wanna QUITTT......hold the center button for 2 seconds to reset
 * wait for the timer to judge you.....MWHAHAHAHAHHAHA

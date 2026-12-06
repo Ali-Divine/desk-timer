@@ -1,4 +1,4 @@
 [wokwi]
 version = 1
-firmware = "build/arduino.avr.uno/desk-timer.ino.hex"
-elf = "build/arduino.avr.uno/desk-timer.ino.elf"
+firmware = "build/desk-timer.ino.hex"
+elf = "build/desk-timer.ino.elf"
