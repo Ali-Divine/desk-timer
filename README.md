@@ -34,4 +34,10 @@ NOTE: i used "INPUT_PULLUP" so no resistors r needed for this project....what el
 * if u really wanna QUITTT......hold the center button for 2 seconds to reset
 * wait for the timer to judge you.....MWHAHAHAHAHHAHA
 
+### CAD 
+* 3D files r in the CAD folder
+* i have included screenshots, step and stl files
+* so tbh i dont have a 3D printer so ima be making the case with maybe metal wire or with wood.......u can use the files if u have a 3D printer
+* enjoyyy
+
 ermm ig this is all for now thank youu berry munch!
