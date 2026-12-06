@@ -12,13 +12,16 @@ enum timerstate {
     runningstate,
     pausedstate,
     tauntstate,
-    donestate
+    donestate,
+    stopwatchrunning,
+    stopwatchpaused
 };
 timerstate state= idlestate;
 timerstate prevstate = (timerstate)-1;
 
 int minutes = 25;
 long secondsleft = 25*60;
+long stopwatchseconds = 0;
 
 unsigned long ticktimer= 0;
 unsigned long taunttimer = 0;
@@ -179,6 +182,7 @@ void printsmallclock(long totalseconds){
 }
 
 void printbigclock(long totalseconds) {
+    if(totalseconds > 359999) totalseconds = 359999;
     int hours=totalseconds/3600;
     int mins = (totalseconds % 3600) / 60;
     int secs = totalseconds % 60;
@@ -250,6 +254,9 @@ void updateinterface(){
         lcd.setCursor(0,0); lcd.print("  SESSION DONE  ");
         lcd.setCursor(0,1); lcd.print("  TAKE A BREAK  ");
     }
+    else if (state == stopwatchrunning || state == stopwatchpaused) {
+      printbigclock(stopwatchseconds);
+    }
 }
 void setup(){
     lcd.init();
@@ -269,11 +276,18 @@ void loop() {
     //to minus 5 mins
     if (digitalRead(btnminus)== LOW &&(now-minustimer >180)) {
         minustimer=now;
-        if (state== idlestate || state == donestate || state == tauntstate) {
-            loadtimerchars();
-            state = setstate;
+        if (state== idlestate) {
+          loadtimerchars();
+          stopwatchseconds = 0;
+          state = stopwatchpaused;
+          updateinterface();
+        } 
+        else if(state == donestate || state == tauntstate) {
+          loadtimerchars();
+          state = setstate;
+          updateinterface();
         }
-        if (state == setstate || state == pausedstate) {
+        else if (state == setstate || state == pausedstate) {
             state= setstate;
             if(minutes > 5) minutes -= 5;
             else minutes = 5;
@@ -288,14 +302,18 @@ void loop() {
         if (state== idlestate || state == donestate || state == tauntstate) {
             loadtimerchars();
             state = setstate;
+            updateinterface();
         }
-        if (state == setstate || state == pausedstate)
-        {
+        else if (state == setstate || state == pausedstate) {
             state= setstate;
             if(minutes < 300) minutes += 5;  // my dumbahh copy pasted but forgot to change the plus function RAHHHHHHHH
             else minutes = 300;
             secondsleft = (long)minutes*60;
             updateinterface();
+        }
+        else if(state == stopwatchpaused) {
+          stopwatchseconds = 0;
+          updateinterface();
         }
     }
     //resume, pause and reset
@@ -326,6 +344,15 @@ void loop() {
                     state = pausedstate;
                     updateinterface();
                 }
+                else if (state == stopwatchpaused) {
+                  ticktimer = millis();
+                  state = stopwatchrunning;
+                  updateinterface();
+                }
+                else if(state==stopwatchrunning) {
+                  state = stopwatchpaused;
+                  updateinterface();
+                }
             }
         }
     }
@@ -339,6 +366,14 @@ void loop() {
                 minutes = 25;
                 secondsleft = 25 *60;
                 updateinterface();
+            }
+            else if (state == stopwatchrunning || state == stopwatchpaused) {
+              loadfacechars();
+              stopwatchseconds =0;
+              state= idlestate;
+              prevstate = idlestate;
+              lcd.clear();
+              renderface();
             }
         }
     }
@@ -354,6 +389,13 @@ void loop() {
         state = donestate;
         updateinterface();
       }
+    }
+  }
+  if(state ==stopwatchrunning) {
+    if (millis() - ticktimer >= 1000) {
+      ticktimer = millis();
+      stopwatchseconds++;
+      updateinterface();
     }
   }
 
