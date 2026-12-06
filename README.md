@@ -46,4 +46,12 @@ NOTE: i used "INPUT_PULLUP" so no resistors r needed for this project....what el
 * so tbh i dont have a 3D printer so ima be making the case with maybe metal wire or with wood.......u can use the files if u have a 3D printer
 * enjoyyy
 
+<img width="1177" height="476" alt="Screenshot 2026-12-06 161646" src="https://github.com/user-attachments/assets/4fd9afda-e857-4a5c-b6ac-dad7ec228491" />
+
+
+
+https://github.com/user-attachments/assets/aa9a52b1-a1a8-49ff-b780-04a3b7900f94
+
+
+
 ermm ig this is all for now thank youu berry munch!
