@@ -20,7 +20,7 @@ timerstate state= idlestate;
 timerstate prevstate = (timerstate)-1;
 
 int minutes = 25;
-long secondsleft = 25*60;
+long secondsleft = 25L * 60;
 long stopwatchseconds = 0;
 
 unsigned long ticktimer= 0;
@@ -172,8 +172,8 @@ void printdigit(int num, int col)
     lcd.setCursor(col,1); lcd.write(digitsbot[num]);
 }
 void printsmallclock(long totalseconds){
-    int m=(totalseconds %3600) /60;
-    int s= totalseconds % 60;
+    long m = totalseconds / 60;
+    int s = totalseconds % 60;
     if (m < 10) lcd.print("0");
     lcd.print(m);
     lcd.print(":");
@@ -258,6 +258,12 @@ void updateinterface(){
       printbigclock(stopwatchseconds);
     }
 }
+void enterSetState() {
+    loadtimerchars();
+    secondsleft = (long)minutes * 60;
+    state = setstate;
+    updateinterface();
+}
 void setup(){
     lcd.init();
     lcd.backlight();
@@ -283,9 +289,7 @@ void loop() {
           updateinterface();
         } 
         else if(state == donestate || state == tauntstate) {
-          loadtimerchars();
-          state = setstate;
-          updateinterface();
+          enterSetState();
         }
         else if (state == setstate || state == pausedstate) {
             state= setstate;
@@ -300,9 +304,7 @@ void loop() {
     if (digitalRead(btnplus)== LOW &&(now-plustimer >180)) {
         plustimer=now;
         if (state== idlestate || state == donestate || state == tauntstate) {
-            loadtimerchars();
-            state = setstate;
-            updateinterface();
+            enterSetState();
         }
         else if (state == setstate || state == pausedstate) {
             state= setstate;
@@ -331,9 +333,7 @@ void loop() {
             }
              if (buttonstate == HIGH &&!holdhandled) {
                 if (state==idlestate || state == tauntstate || state == donestate) {
-                    loadtimerchars();
-                    state = setstate;
-                    updateinterface();
+                    enterSetState();
                 }
                 else if (state == setstate || state == pausedstate) {
                     ticktimer = millis();
@@ -364,7 +364,7 @@ void loop() {
                 state= tauntstate;
                 taunttimer = now;
                 minutes = 25;
-                secondsleft = 25 *60;
+                secondsleft = 25L * 60;
                 updateinterface();
             }
             else if (state == stopwatchrunning || state == stopwatchpaused) {
