@@ -46,12 +46,18 @@ NOTE: i used "INPUT_PULLUP" so no resistors r needed for this project....what el
 * i have included screenshots, step and stl files
 * so tbh i dont have a 3D printer so ima be making the case with maybe metal wire or with wood.......u can use the files if u have a 3D printer
 * enjoyyy
+## IRL build
+* I made the project, recorded it with lapse and synced it
+* The files below r from the build
+* I used metal wire to form the casing giving it the scrapped look i was going for.
+* bending the wires was the hardest task but everything worked out well
+* Lapse Link -> https://lapse.hackclub.com/timelapse/fbl2IcXL8sW1
 
-<img width="1177" height="476" alt="Screenshot 2026-12-06 161646" src="https://github.com/user-attachments/assets/4fd9afda-e857-4a5c-b6ac-dad7ec228491" />
+<img width="522" height="314" alt="Screenshot 2026-12-08 165910" src="https://github.com/user-attachments/assets/e2110e2a-ad89-4715-8aca-c4e00060bccb" />
 
 
 
-https://github.com/user-attachments/assets/aa9a52b1-a1a8-49ff-b780-04a3b7900f94
+https://github.com/user-attachments/assets/c51065b6-7bba-4133-b6ae-64cade1caf3a
 
 
 
